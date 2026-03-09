@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AboutPage from '../components/smartskatt/AboutPage';
+---
+
+<Layout title="Om SmartSkatt" description="Om SmartSkatt.no – En uavhengig norsk portal som hjelper deg med å navigere i skattesystemet.">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <AboutPage client:load />
+    </div>
+</Layout>
