@@ -2,77 +2,116 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
-    --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
-        ),
-        url('/images/noise.png');
+    --color-emerald-500: #10b981;
+    --color-emerald-600: #059669;
+    --color-emerald-700: #047857;
+    --color-emerald-50: #ecfdf5;
+    --color-emerald-100: #d1fae5;
+    --color-primary: #10b981;
+    --color-primary-dark: #059669;
+    --color-primary-light: #ecfdf5;
 }
 
 @layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply text-slate-700 bg-white;
+    }
+
     h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+        @apply text-4xl font-black tracking-tight text-slate-900 sm:text-5xl lg:text-6xl;
     }
 
     h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+        @apply text-3xl font-black tracking-tight text-slate-900 sm:text-4xl;
     }
 
-    a:not(.btn) {
-        @apply underline transition hover:opacity-80;
+    h3 {
+        @apply text-xl font-bold text-slate-900 sm:text-2xl;
     }
 
-    pre {
-        @apply p-6 overflow-x-auto rounded-lg;
-    }
-
-    :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
-        font-size: 0.9em;
+    h4 {
+        @apply text-lg font-bold text-slate-900;
     }
 }
 
 @layer components {
-    .markdown {
-        > * {
-            @apply my-6;
-        }
-
-        :where(h1, h2) {
-            @apply mt-12 mb-6;
-        }
-
-        > :first-child {
-            @apply mt-0;
-        }
-
-        > :last-child {
-            @apply mb-0;
-        }
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 bg-emerald-500 text-white font-semibold px-6 py-3 rounded-xl cursor-pointer transition-all duration-200 hover:bg-emerald-600 hover:shadow-lg active:scale-[0.98];
     }
 
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
-        padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
-        font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
-
-        &:hover {
-            @apply bg-primary/85;
-        }
-
-        &:disabled {
-            @apply text-gray-400 bg-gray-700;
-        }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-emerald-500 text-emerald-600 font-semibold px-6 py-3 rounded-xl cursor-pointer transition-all duration-200 hover:bg-emerald-50;
     }
 
-    .btn-lg {
-        --btn-font-size: 1.125rem;
-        --btn-px: 1.5rem;
-        --btn-py: 1.125rem;
+    .btn-white {
+        @apply inline-flex items-center justify-center gap-2 bg-white text-emerald-600 font-semibold px-6 py-3 rounded-xl cursor-pointer transition-all duration-200 hover:bg-emerald-50 shadow-sm;
+    }
+
+    .card {
+        @apply bg-white rounded-3xl shadow-sm border border-slate-100 p-6 transition-all duration-200 hover:shadow-md;
+    }
+
+    .markdown-content {
+        @apply text-slate-700 leading-relaxed;
+    }
+
+    .markdown-content h1 {
+        @apply text-4xl font-black tracking-tight text-slate-900 mt-12 mb-6;
+    }
+
+    .markdown-content h2 {
+        @apply text-2xl font-bold text-slate-900 mt-10 mb-4;
+    }
+
+    .markdown-content h3 {
+        @apply text-xl font-bold text-slate-900 mt-8 mb-3;
+    }
+
+    .markdown-content p {
+        @apply my-4 text-base leading-7;
+    }
+
+    .markdown-content ul {
+        @apply my-4 pl-6 list-disc space-y-2;
+    }
+
+    .markdown-content ol {
+        @apply my-4 pl-6 list-decimal space-y-2;
+    }
+
+    .markdown-content li {
+        @apply text-base leading-7;
+    }
+
+    .markdown-content strong {
+        @apply font-bold text-slate-900;
+    }
+
+    .markdown-content a {
+        @apply text-emerald-600 underline hover:text-emerald-700 transition-colors;
+    }
+
+    .markdown-content blockquote {
+        @apply border-l-4 border-emerald-500 pl-4 my-6 italic text-slate-600;
+    }
+
+    .markdown-content table {
+        @apply w-full my-6 border-collapse;
+    }
+
+    .markdown-content th {
+        @apply bg-emerald-50 text-left px-4 py-3 font-bold text-slate-900 border-b-2 border-emerald-200;
+    }
+
+    .markdown-content td {
+        @apply px-4 py-3 border-b border-slate-100;
+    }
+
+    .markdown-content tr:hover td {
+        @apply bg-slate-50;
     }
 }

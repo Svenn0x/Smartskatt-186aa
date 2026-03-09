@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import MarkdownArticle from '../../components/smartskatt/MarkdownArticle';
+
+const content = await import('../../content/bedrift/aksjeselskap.md?raw');
+---
+
+<Layout title="Skatt i aksjeselskap (AS)" description="Komplett guide til skatt i aksjeselskap (AS). Selskapsskatt, utbytte, aksjonærmodellen og optimalisering.">
+    <PageShell client:load>
+        <MarkdownArticle
+            client:load
+            content={content.default}
+            title="Skatt i aksjeselskap (AS)"
+            description="Alt du trenger å vite om beskatning av aksjeselskap i Norge. Selskapsskatt, utbytte og aksjonærmodellen."
+            breadcrumbs={[
+                { label: 'Bedrift', href: '/bedrift' },
+                { label: 'Aksjeselskap', href: '/bedrift/aksjeselskap' },
+            ]}
+        />
+    </PageShell>
+</Layout>

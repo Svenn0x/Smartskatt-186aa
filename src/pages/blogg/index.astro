@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import BlogGrid from '../../components/smartskatt/BlogGrid';
+---
+
+<Layout title="Blogg" description="Skattetips, guider og nyheter fra SmartSkatt. Oppdatert for skatteåret 2026.">
+    <PageShell client:load>
+        <BlogGrid client:load />
+    </PageShell>
+</Layout>

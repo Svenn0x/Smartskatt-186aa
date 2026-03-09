@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import MarkdownArticle from '../../components/smartskatt/MarkdownArticle';
+import { blogPosts } from '../../constants/blog-posts';
+
+export function getStaticPaths() {
+    return blogPosts.map((post) => ({
+        params: { slug: post.slug },
+    }));
+}
+
+const { slug } = Astro.params;
+const post = blogPosts.find((p) => p.slug === slug);
+
+if (!post) {
+    return Astro.redirect('/blogg');
+}
+
+const modules: Record<string, { default: string }> = import.meta.glob('../../content/blogg/*.md', { eager: true, query: '?raw' });
+let content = '';
+const key = Object.keys(modules).find((k) => k.includes(slug!));
+if (key) {
+    content = modules[key].default;
+} else {
+    content = '# Innhold kommer snart\n\nDenne artikkelen er under utvikling.';
+}
+---
+
+<Layout title={post.title} description={post.excerpt}>
+    <PageShell client:load>
+        <MarkdownArticle
+            client:load
+            content={content}
+            title={post.title}
+            description={post.excerpt}
+            breadcrumbs={[
+                { label: 'Blogg', href: '/blogg' },
+                { label: post.title, href: `/blogg/${post.slug}` },
+            ]}
+        />
+    </PageShell>
+</Layout>

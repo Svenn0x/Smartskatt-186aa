@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import MarkdownArticle from '../../components/smartskatt/MarkdownArticle';
+
+const content = await import('../../content/bedrift/oversikt.md?raw');
+---
+
+<Layout title="Skatt for bedrifter" description="Oversikt over skatt for norske bedrifter. Selskapsskatt, MVA, arbeidsgiveravgift og viktige frister.">
+    <PageShell client:load>
+        <MarkdownArticle
+            client:load
+            content={content.default}
+            title="Skatt for bedrifter i Norge"
+            description="En komplett oversikt over skattereglene for norske bedrifter. Selskapsskatt, MVA og mer."
+            breadcrumbs={[
+                { label: 'Bedrift', href: '/bedrift' },
+                { label: 'Oversikt', href: '/bedrift' },
+            ]}
+        />
+    </PageShell>
+</Layout>

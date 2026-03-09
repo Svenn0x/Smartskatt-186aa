@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageShell from '../components/smartskatt/PageShell';
+import AboutPage from '../components/smartskatt/AboutPage';
+---
+
+<Layout title="Om SmartSkatt" description="Om SmartSkatt.no - Norges mest brukervennlige portal for skatteinformasjon. Vår misjon og verdier.">
+    <PageShell client:load>
+        <AboutPage client:load />
+    </PageShell>
+</Layout>
