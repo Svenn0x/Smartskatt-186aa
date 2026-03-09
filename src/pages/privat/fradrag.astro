@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import MarkdownArticle from '../../components/smartskatt/MarkdownArticle';
+
+const content = await import('../../content/privat/fradrag.md?raw');
+---
+
+<Layout title="Komplett oversikt over fradrag" description="Alle fradrag du kan ha krav på som privatperson i Norge 2026. Minstefradrag, renteutgifter, reisefradrag og mer.">
+    <PageShell client:load>
+        <MarkdownArticle
+            client:load
+            content={content.default}
+            title="Komplett oversikt over fradrag for privatpersoner"
+            description="Alle fradrag du kan ha krav på i 2026. Fra minstefradrag til BSU – vi dekker alt."
+            breadcrumbs={[
+                { label: 'Privatperson', href: '/privat' },
+                { label: 'Fradrag', href: '/privat/fradrag' },
+            ]}
+        />
+    </PageShell>
+</Layout>

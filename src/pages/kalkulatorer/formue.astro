@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import WealthCalculator from '../../components/calculators/WealthCalculator';
+---
+
+<Layout title="Formueskalkulator" description="Beregn formuesskatt for 2026. Se kommune- og statlig formuesskatt basert på din netto formue.">
+    <PageShell client:load>
+        <div class="py-12 lg:py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex items-center gap-2 text-sm text-slate-400 mb-8">
+                    <a href="/" class="hover:text-emerald-600 transition-colors no-underline">Hjem</a>
+                    <span>/</span>
+                    <a href="/kalkulatorer" class="hover:text-emerald-600 transition-colors no-underline">Kalkulatorer</a>
+                    <span>/</span>
+                    <span class="text-slate-600 font-medium">Formue</span>
+                </nav>
+                <WealthCalculator client:load />
+                <div class="mt-8 flex gap-4 flex-wrap">
+                    <a href="/kalkulatorer" class="inline-flex items-center gap-2 border-2 border-emerald-500 text-emerald-600 font-semibold px-6 py-3 rounded-xl transition-all hover:bg-emerald-50 no-underline">
+                        Privat kalkulator
+                    </a>
+                    <a href="/kalkulatorer/bedrift" class="inline-flex items-center gap-2 border-2 border-emerald-500 text-emerald-600 font-semibold px-6 py-3 rounded-xl transition-all hover:bg-emerald-50 no-underline">
+                        Bedriftskalkulator
+                    </a>
+                </div>
+            </div>
+        </div>
+    </PageShell>
+</Layout>

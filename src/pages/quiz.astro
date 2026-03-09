@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageShell from '../components/smartskatt/PageShell';
+import TaxQuiz from '../components/quiz/TaxQuiz';
+---
+
+<Layout title="Finn dine fradrag – Skatte-quiz" description="Svar på noen enkle spørsmål og finn ut hvilke fradrag du kan ha krav på. Tar kun 2 minutter.">
+    <PageShell client:load>
+        <div class="py-12 lg:py-20 bg-slate-50 min-h-screen">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <TaxQuiz client:load />
+            </div>
+        </div>
+    </PageShell>
+</Layout>

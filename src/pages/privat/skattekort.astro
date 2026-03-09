@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import MarkdownArticle from '../../components/smartskatt/MarkdownArticle';
+
+const content = await import('../../content/privat/skattekort.md?raw');
+---
+
+<Layout title="Skattekort-guide" description="Alt du trenger å vite om skattekort i Norge. Slik bestiller, endrer og optimaliserer du skattekortet ditt.">
+    <PageShell client:load>
+        <MarkdownArticle
+            client:load
+            content={content.default}
+            title="Skattekort-guiden: Alt du trenger å vite"
+            description="Lær hvordan du bestiller, endrer og optimaliserer skattekortet ditt for å unngå restskatt."
+            breadcrumbs={[
+                { label: 'Privatperson', href: '/privat' },
+                { label: 'Skattekort', href: '/privat/skattekort' },
+            ]}
+        />
+    </PageShell>
+</Layout>

@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import MarkdownArticle from '../../components/smartskatt/MarkdownArticle';
+
+const content = await import('../../content/bedrift/enkeltpersonforetak.md?raw');
+---
+
+<Layout title="Skatt i enkeltpersonforetak (ENK)" description="Guide til skatt for enkeltpersonforetak. Inntektsskatt, trygdeavgift, fradrag og tips for ENK-eiere.">
+    <PageShell client:load>
+        <MarkdownArticle
+            client:load
+            content={content.default}
+            title="Skatt i enkeltpersonforetak (ENK)"
+            description="Alt om beskatning av enkeltpersonforetak i Norge. Inntektsskatt, trygdeavgift og fradragsmuligheter."
+            breadcrumbs={[
+                { label: 'Bedrift', href: '/bedrift' },
+                { label: 'Enkeltpersonforetak', href: '/bedrift/enkeltpersonforetak' },
+            ]}
+        />
+    </PageShell>
+</Layout>

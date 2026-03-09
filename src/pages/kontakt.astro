@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageShell from '../components/smartskatt/PageShell';
+import ContactPage from '../components/smartskatt/ContactPage';
+---
+
+<Layout title="Kontakt oss" description="Ta kontakt med SmartSkatt.no. Vi hjelper deg gjerne med spørsmål om skatt og våre tjenester.">
+    <PageShell client:load>
+        <ContactPage client:load />
+    </PageShell>
+</Layout>

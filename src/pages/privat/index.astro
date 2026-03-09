@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageShell from '../../components/smartskatt/PageShell';
+import MarkdownArticle from '../../components/smartskatt/MarkdownArticle';
+
+const content = await import('../../content/privat/oversikt.md?raw');
+---
+
+<Layout title="Skatt for privatpersoner" description="Alt du trenger å vite om personlig skatt i Norge for 2026. Trinnskatt, fradrag, personfradrag og mer.">
+    <PageShell client:load>
+        <MarkdownArticle
+            client:load
+            content={content.default}
+            title="Skatt for privatpersoner i 2026"
+            description="En komplett oversikt over det norske skattesystemet for privatpersoner. Forstå trinnskatt, fradrag og skattepliktig inntekt."
+            breadcrumbs={[
+                { label: 'Privatperson', href: '/privat' },
+                { label: 'Oversikt', href: '/privat' },
+            ]}
+        />
+    </PageShell>
+</Layout>
