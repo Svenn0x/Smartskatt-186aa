@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactPage from '../components/smartskatt/ContactPage';
+---
+
+<Layout title="Kontakt oss" description="Kontakt SmartSkatt.no – Send oss en melding eller finn svar på vanlige spørsmål.">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <ContactPage client:load />
+    </div>
+</Layout>

@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleList from '../../components/smartskatt/ArticleList';
+import { articles } from '../../constants/articles';
+
+const privatArticles = articles.filter(a => a.category === 'privat');
+---
+
+<Layout title="Skatt for privatpersoner" description="Alt du trenger å vite om skatt som privatperson i Norge. Fradrag, skattekort, satser og tips for å spare penger.">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <ArticleList client:load category="privat" articles={privatArticles} />
+    </div>
+</Layout>

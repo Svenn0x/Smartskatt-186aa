@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CalculatorPage from '../components/smartskatt/CalculatorPage';
+---
+
+<Layout title="Skattekalkulatorer" description="Beregn skatten din med våre gratis kalkulatorer. Privat inntektsskatt, bedriftsskatt og formuesskatt.">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <CalculatorPage client:load />
+    </div>
+</Layout>

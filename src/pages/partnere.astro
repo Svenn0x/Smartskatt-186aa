@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PartnerSection from '../components/smartskatt/PartnerSection';
+---
+
+<Layout title="Partnere" description="Anbefalte tjenester for regnskap, kryptoskatt og refinansiering.">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <PartnerSection client:load />
+    </div>
+</Layout>

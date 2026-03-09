@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TaxQuiz from '../components/smartskatt/TaxQuiz';
+---
+
+<Layout title="Fradragsquiz" description="Finn dine skattefradrag på 2 minutter med vår interaktive quiz. Personlige anbefalinger basert på din situasjon.">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <TaxQuiz client:load />
+    </div>
+</Layout>

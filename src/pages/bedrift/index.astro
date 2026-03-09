@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleList from '../../components/smartskatt/ArticleList';
+import { articles } from '../../constants/articles';
+
+const bedriftArticles = articles.filter(a => a.category === 'bedrift');
+---
+
+<Layout title="Skatt for bedrifter" description="Alt om skatt for norske bedrifter. Selskapsformer, satser og fradragsmuligheter.">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <ArticleList client:load category="bedrift" articles={bedriftArticles} />
+    </div>
+</Layout>

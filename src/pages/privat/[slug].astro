@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { articles } from '../../constants/articles';
+
+export function getStaticPaths() {
+    return articles
+        .filter(a => a.category === 'privat')
+        .map(article => ({
+            params: { slug: article.slug },
+            props: { article },
+        }));
+}
+
+const { article } = Astro.props;
+---
+
+<Layout title={article.title} description={article.description}>
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <div class="mb-8">
+            <a href="/privat" class="text-emerald-600 hover:text-emerald-700 text-sm font-medium transition-colors">
+                ← Tilbake til Privatperson
+            </a>
+        </div>
+        <header class="mb-10">
+            <div class="flex items-center gap-3 text-sm text-slate-500 mb-4">
+                <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-medium">Privatperson</span>
+                <span>{article.readTime} min lesetid</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
+                {article.title}
+            </h1>
+            <p class="mt-4 text-lg text-slate-600">{article.description}</p>
+        </header>
+        <div class="markdown-content prose prose-slate max-w-none" set:html={
+            (await import('marked')).marked(article.content)
+        } />
+    </article>
+</Layout>
